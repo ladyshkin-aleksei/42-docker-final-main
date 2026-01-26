@@ -1,4 +1,4 @@
-FROM golang:1.25 AS builder
+FROM golang:1.22.0 AS builder
 
 WORKDIR /app
 
@@ -20,6 +20,6 @@ WORKDIR /root/
 
 COPY --from=builder /app/my_app .
 
-EXPOSE 8080
+COPY tracker.db /root/tracker.db
 
 CMD ["./my_app"]
